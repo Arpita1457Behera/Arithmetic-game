@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arithematic game</title>
+    <link rel="stylesheet" href="mini project 12.css">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+        integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+        integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="text-center">
+        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/sum-of-two-numbers-img.png" class="image" />
+        <div class="bg-container pt-5 pb-5">
+            <div>
+                <span class="number m-2" id="firstNumberADD"></span>
+                <span class="operator m-1">+</span>
+                <span class="number m-2" id="secondNumberADD"></span>
+                <span class="operator m-1">=</span>
+                <input class="user-input" type="text" id="userInputADD" />
+            </div>
+
+
+            <div>
+                <span class="number m-2" id="firstNumberSUB"></span>
+                <span class="operator m-1">-</span>
+                <span class="number m-2" id="secondNumberSUB"></span>
+                <span class="operator m-1">=</span>
+                <input class="user-input" type="text" id="userInputSUB" />
+            </div>
+
+
+            <div>
+                <span class="number m-2" id="firstNumberMUL"></span>
+                <span class="operator m-1">*</span>
+                <span class="number m-2" id="secondNumberMUL"></span>
+                <span class="operator m-1">=</span>
+                <input class="user-input" type="text" id="userInputMUL" />
+            </div>
+
+
+            <div>
+                <span class="number m-2" id="firstNumberDIV"></span>
+                <span class="operator m-1">/</span>
+                <span class="number m-2" id="secondNumberDIV"></span>
+                <span class="operator m-1">=</span>
+                <input class="user-input" type="text" id="userInputDIV" />
+            </div>
+
+            <div class="mt-4 mb-4">
+                <button id="checkButton" class="btn btn-primary mr-3">
+                    Check
+                </button>
+                <button id="restartButton" class="btn btn-primary">
+                    Restart
+                </button>
+            </div>
+            <p class="game-result" id="gameResult"></p>
+        </div>
+    </div>
+</body>
+
+<script>
+    let firstNumberadd = document.getElementById("firstNumberADD");
+    let secondNumberadd = document.getElementById("secondNumberADD");
+    let userInputadd = document.getElementById("userInputADD");
+
+    let firstNumbersub = document.getElementById("firstNumberSUB");
+    let secondNumbersub = document.getElementById("secondNumberSUB");
+    let userInputsub = document.getElementById("userInputSUB");
+
+    let firstNumbermul = document.getElementById("firstNumberMUL");
+    let secondNumbermul = document.getElementById("secondNumberMUL");
+    let userInputmul = document.getElementById("userInputMUL");
+
+    let firstNumberdiv = document.getElementById("firstNumberDIV");
+    let secondNumberdiv = document.getElementById("secondNumberDIV");
+    let userInputdiv = document.getElementById("userInputDIV");
+    
+
+    let buttoncheck = document.getElementById("checkButton");
+    let buttonrestart = document.getElementById("restartButton");
+    let gameResult = document.getElementById("gameResult");
+
+    let successMessage = "Congratulations! All are right.";
+    let addFailureMessage = "Sry! Addition is incorrect.";
+    let subFailureMessage = "Sry! Subtraction is incorrect.";
+    let mulFailureMessage = "Sry! Multiplication is incorrect.";
+    let divFailureMessage = "Sry! Division is incorrect.";
+    let tryAgainMessage = "Please Try Again! All are incorrect.";
+    let partialFailureMessage = "Please Try Again! Some are incorrect.";
+
+    firstNumberadd.textContent = Math.round(Math.random() * 100);
+    secondNumberadd.textContent = Math.round(Math.random() * 100);
+
+    firstNumbersub.textContent = Math.round(Math.random() * 100);
+    secondNumbersub.textContent = Math.round(Math.random() * 100);
+
+    firstNumbermul.textContent = Math.round(Math.random() * 100);
+    secondNumbermul.textContent = Math.round(Math.random() * 100);
+
+    firstNumberdiv.textContent = Math.round(Math.random() * 100);
+    secondNumberdiv.textContent = Math.round(Math.random() * 100);
+
+    buttoncheck.onclick = function() {
+        let number1add = parseInt(firstNumberadd.textContent);
+        let number2add = parseInt(secondNumberadd.textContent);
+        let uservalueadd = parseInt(userInputadd.value);
+        let resultadd = number1add + number2add;
+
+        let number1sub = parseInt(firstNumbersub.textContent);
+        let number2sub = parseInt(secondNumbersub.textContent);
+        let uservaluesub = parseInt(userInputsub.value);
+        let resultsub = number1sub - number2sub;
+
+        let number1mul = parseInt(firstNumbermul.textContent);
+        let number2mul = parseInt(secondNumbermul.textContent);
+        let uservaluemul = parseInt(userInputmul.value);
+        let resultmul = number1mul * number2mul;
+
+        let number1div = parseInt(firstNumberdiv.textContent);
+        let number2div = parseInt(secondNumberdiv.textContent);
+        let uservaluediv = parseInt(userInputdiv.value);
+        let resultdiv = number1div / number2div;
+
+        if (resultadd === uservalueadd && resultsub === uservaluesub && resultmul === uservaluemul && resultdiv === uservaluediv) {
+            gameResult.textContent = successMessage;
+            gameResult.style.backgroundColor = "#028a0f";
+        }
+        else if (resultadd != uservalueadd && resultsub === uservaluesub && resultmul === uservaluemul && resultdiv === uservaluediv) {
+            gameResult.textContent = addFailureMessage;
+            gameResult.style.backgroundColor = "#1e217c";
+        }
+        else if (resultadd === uservalueadd && resultsub != uservaluesub && resultmul === uservaluemul && resultdiv === uservaluediv) {
+            gameResult.textContent = subFailureMessage;
+            gameResult.style.backgroundColor = "#1e217c";
+        }
+        else if (resultadd === uservalueadd && resultsub === uservaluesub && resultmul != uservaluemul && resultdiv === uservaluediv) {
+            gameResult.textContent = mulFailureMessage;
+            gameResult.style.backgroundColor = "#1e217c";
+        }
+        else if (resultadd === uservalueadd && resultsub === uservaluesub && resultmul === uservaluemul && resultdiv != uservaluediv) {
+            gameResult.textContent = divFailureMessage;
+            gameResult.style.backgroundColor = "#1e217c";
+        }
+        else if (resultadd != uservalueadd && resultsub != uservaluesub && resultmul != uservaluemul && resultdiv != uservaluediv) {
+            gameResult.textContent = tryAgainMessage;
+            gameResult.style.backgroundColor = "red";
+        }
+        else {
+            gameResult.textContent = partialFailureMessage;
+            gameResult.style.backgroundColor = "#1e217c";
+        }
+    };
+
+    buttonrestart.onclick = function(){
+        firstNumberadd.textContent = Math.round(Math.random() * 100);
+        secondNumberadd.textContent = Math.round(Math.random() * 100);
+        gameResult.textContent = "";
+        userInputadd.value = "";
+
+        firstNumbersub.textContent = Math.round(Math.random() * 100);
+        secondNumbersub.textContent = Math.round(Math.random() * 100);
+        gameResult.textContent = "";
+        userInputsub.value = "";
+
+        firstNumbermul.textContent = Math.round(Math.random() * 100);
+        secondNumbermul.textContent = Math.round(Math.random() * 100);
+        gameResult.textContent = "";
+        userInputmul.value = "";
+
+        firstNumberdiv.textContent = Math.round(Math.random() * 100);
+        secondNumberdiv.textContent = Math.round(Math.random() * 100);
+        gameResult.textContent = "";
+        userInputdiv.value = "";
+        
+    };
+</script>
+</html>
